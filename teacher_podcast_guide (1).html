@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Getting Started in Educational Podcasting</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --color-bg: #ffffff;
+    --color-bg-secondary: #f5f4f0;
+    --color-text-primary: #1a1a18;
+    --color-text-secondary: #6b6b67;
+    --color-text-tertiary: #9e9d98;
+    --color-border: rgba(0,0,0,0.12);
+    --color-border-hover: rgba(0,0,0,0.25);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #1e1e1c;
+      --color-bg-secondary: #2a2a28;
+      --color-text-primary: #e8e6df;
+      --color-text-secondary: #9e9d98;
+      --color-text-tertiary: #6b6b67;
+      --color-border: rgba(255,255,255,0.12);
+      --color-border-hover: rgba(255,255,255,0.25);
+    }
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--color-bg);
+    border-radius: var(--radius-lg);
+    border: 0.5px solid var(--color-border);
+    overflow: hidden;
+  }
+
+  .guide-wrapper {
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .guide-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 1rem;
+    border-bottom: 0.5px solid var(--color-border);
+  }
+
+  .guide-header svg { flex-shrink: 0; }
+
+  .guide-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  .section-tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 0.5px solid var(--color-border);
+    padding-bottom: 0;
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -0.5px;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+
+  .tab-btn.active {
+    color: var(--color-text-primary);
+    border-bottom-color: var(--color-text-primary);
+  }
+
+  .tab-btn:hover:not(.active) {
+    color: var(--color-text-primary);
+  }
+
+  .guide-panel { display: none; }
+  .guide-panel.active {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .step-card {
+    background: var(--color-bg);
+    border: 0.5px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: border-color 0.15s;
+  }
+
+  .step-card:hover { border-color: var(--color-border-hover); }
+
+  .step-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .num-teacher { background: #B5D4F4; color: #042C53; }
+  .num-student  { background: #C0DD97; color: #173404; }
+
+  .step-body { flex: 1; }
+
+  .step-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 3px;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    line-height: 1.55;
+  }
+
+  .tip-box {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    font-size: 12px;
+    line-height: 1.5;
+    border-left: 3px solid;
+  }
+
+  .tip-teacher { background: #E6F1FB; color: #185FA5; border-color: #378ADD; }
+  .tip-student  { background: #EAF3DE; color: #3B6D11; border-color: #639922; }
+
+  @media (prefers-color-scheme: dark) {
+    .tip-teacher { background: #0c2a44; color: #85B7EB; border-color: #185FA5; }
+    .tip-student  { background: #1a2e0d; color: #97C459; border-color: #3B6D11; }
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    border: 0.5px solid;
+  }
+
+  .tag-t { background: #E6F1FB; color: #185FA5; border-color: #85B7EB; }
+  .tag-s { background: #EAF3DE; color: #3B6D11; border-color: #97C459; }
+
+  @media (prefers-color-scheme: dark) {
+    .tag-t { background: #0c2a44; color: #85B7EB; border-color: #185FA5; }
+    .tag-s { background: #1a2e0d; color: #97C459; border-color: #3B6D11; }
+  }
+
+  .divider-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    margin: 4px 0 2px;
+    padding-left: 4px;
+  }
+
+  .copyright-footer {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 0.5px solid var(--color-border);
+    text-align: center;
+  }
+
+  .copyright-main {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 4px;
+  }
+
+  .copyright-sub {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    line-height: 1.55;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="guide-wrapper">
+
+    <div class="guide-header">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <circle cx="10" cy="10" r="9" stroke="#6b6b67" stroke-width="1.2"/>
+        <circle cx="10" cy="10" r="4" fill="#6b6b67" opacity="0.4"/>
+        <line x1="10" y1="1" x2="10" y2="4" stroke="#6b6b67" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="10" y1="16" x2="10" y2="19" stroke="#6b6b67" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="guide-title">Getting started in educational podcasting</span>
+    </div>
+
+    <div class="section-tabs">
+      <button class="tab-btn active" onclick="switchTab('teacher')">For teachers</button>
+      <button class="tab-btn" onclick="switchTab('student')">For students</button>
+    </div>
+
+    <!-- TEACHER PANEL -->
+    <div class="guide-panel active" id="panel-teacher">
+
+      <div class="divider-label">Prepare</div>
+
+      <div class="step-card">
+        <div class="step-num num-teacher">1</div>
+        <div class="step-body">
+          <div class="step-title">Choose your topic</div>
+          <div class="step-desc">Pick one idea from your lesson. Keep it small. One topic = one episode.</div>
+          <div class="tip-box tip-teacher">Example: "Today we talk about fake news — what it is and how to spot it."</div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num num-teacher">2</div>
+        <div class="step-body">
+          <div class="step-title">Write a simple outline</div>
+          <div class="step-desc">Use bullet points, not a full script. Write: hook → main idea → example → key message → goodbye.</div>
+          <div class="tag-row">
+            <span class="tag tag-t">5 bullet points max</span>
+            <span class="tag tag-t">no need to be perfect</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num num-teacher">3</div>
+        <div class="step-body">
+          <div class="step-title">Assign student roles</div>
+          <div class="step-desc">Give each student a job: host, researcher, editor, or sound person. Rotate roles each episode.</div>
+          <div class="tip-box tip-teacher">This builds teamwork and makes sure everyone is involved.</div>
+        </div>
+      </div>
+
+      <div class="divider-label">Record</div>
+
+      <div class="step-card">
+        <div class="step-num num-teacher">4</div>
+        <div class="step-body">
+          <div class="step-title">Set up a quiet space</div>
+          <div class="step-desc">Find a quiet corner, close doors, use a simple headset. No special studio needed.</div>
+          <div class="tag-row">
+            <span class="tag tag-t">phone mic is ok</span>
+            <span class="tag tag-t">Audacity is free</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num num-teacher">5</div>
+        <div class="step-body">
+          <div class="step-title">Do one practice run</div>
+          <div class="step-desc">Record a short test first. Listen together. Ask: Is it clear? Too fast? Hard to hear?</div>
+        </div>
+      </div>
+
+      <div class="divider-label">Share &amp; Improve</div>
+
+      <div class="step-card">
+        <div class="step-num num-teacher">6</div>
+        <div class="step-body">
+          <div class="step-title">Give simple feedback</div>
+          <div class="step-desc">After each episode, ask the class two questions: What was good? What can we improve next time?</div>
+          <div class="tip-box tip-teacher">Keep feedback positive. Students learn more when they feel safe to try again.</div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num num-teacher">7</div>
+        <div class="step-body">
+          <div class="step-title">Share with the school</div>
+          <div class="step-desc">Post the episode on your school website or class page. Let parents and other classes listen.</div>
+          <div class="tag-row">
+            <span class="tag tag-t">real audience = real motivation</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- STUDENT PANEL -->
+    <div class="guide-panel" id="panel-student">
+
+      <div class="divider-label">Before you record</div>
+
+      <div class="step-card">
+        <div class="step-num num-student">1</div>
+        <div class="step-body">
+          <div class="step-title">Pick your topic</div>
+          <div class="step-desc">Choose ONE idea you want to explain. Ask yourself: what do I find interesting about this?</div>
+          <div class="tip-box tip-student">Good question to start: "Did you know that...?" — use it as your opening line!</div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num num-student">2</div>
+        <div class="step-body">
+          <div class="step-title">Write your bullet points</div>
+          <div class="step-desc">Write 5–7 short bullet points. Don't write every word — just the key ideas. Talk naturally.</div>
+          <div class="tag-row">
+            <span class="tag tag-s">hook</span>
+            <span class="tag tag-s">main idea</span>
+            <span class="tag tag-s">example</span>
+            <span class="tag tag-s">key message</span>
+            <span class="tag tag-s">goodbye</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num num-student">3</div>
+        <div class="step-body">
+          <div class="step-title">Read it out loud once</div>
+          <div class="step-desc">Practice before you record. Is it easy to say? Does it sound natural? Change anything that feels hard.</div>
+        </div>
+      </div>
+
+      <div class="divider-label">Time to record</div>
+
+      <div class="step-card">
+        <div class="step-num num-student">4</div>
+        <div class="step-body">
+          <div class="step-title">Find a quiet place</div>
+          <div class="step-desc">Go somewhere without noise. Close windows, turn off fans. Hold your phone 15–20 cm from your mouth.</div>
+          <div class="tip-box tip-student">Put a jacket or towel over your head and phone — it reduces echo!</div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num num-student">5</div>
+        <div class="step-body">
+          <div class="step-title">Speak slowly and smile</div>
+          <div class="step-desc">Talk like you are telling a story to a friend. Slow down. Smiling makes your voice sound warmer.</div>
+          <div class="tag-row">
+            <span class="tag tag-s">3–5 minutes total</span>
+            <span class="tag tag-s">it's ok to make mistakes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider-label">After you record</div>
+
+      <div class="step-card">
+        <div class="step-num num-student">6</div>
+        <div class="step-body">
+          <div class="step-title">Listen to yourself</div>
+          <div class="step-desc">Play it back. Is it clear? Can you hear yourself well? Fix any part that is hard to understand.</div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num num-student">7</div>
+        <div class="step-body">
+          <div class="step-title">Share and be proud</div>
+          <div class="step-desc">You made something real! Share your episode with your class. Ask: what did they learn from listening?</div>
+          <div class="tip-box tip-student">Every episode you make, you get better. Keep going!</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="copyright-footer">
+      <div class="copyright-main">© 2026 Mrs Majdoub — <em>VWB Learning through Podcast</em> eTwinning Project</div>
+      <div class="copyright-sub">This resource was designed by Mrs Majdoub with the assistance of Claude (AI by Anthropic).<br>Created for educational use within the eTwinning collaborative framework.</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.guide-panel').forEach(p => p.classList.remove('active'));
+  document.querySelector('[onclick="switchTab(\'' + tab + '\')"]').classList.add('active');
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+</script>
+</body>
+</html>
